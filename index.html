@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Virus — Lab 09</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <button class="icon-btn" id="soundBtn" aria-label="Dźwięk">♪</button>
+      <div class="brand"><span class="brand-mark">V</span><span>VIRUS <b>LAB 09</b></span></div>
+      <button class="icon-btn" id="helpBtn" aria-label="Pomoc">?</button>
+    </header>
+
+    <section id="setup" class="screen active">
+      <div class="setup-card">
+        <div class="biohazard"><span>☣</span></div>
+        <p class="eyebrow">PROTOKÓŁ KWARANTANNY</p>
+        <h1>Wirus ma<br><em>swój własny rozum</em></h1>
+        <p class="intro">Zinfekuj system. Zablokuj przeciwników. Nie daj się zneutralizować.</p>
+
+        <div class="setup-box">
+          <label>LICZBA GRACZY</label>
+          <div class="player-count" id="playerCount">
+            <button data-count="2">2</button>
+            <button data-count="3">3</button>
+            <button class="selected" data-count="4">4</button>
+          </div>
+        </div>
+
+        <button class="primary" id="startBtn"><span>ROZPOCZNIJ EKSPOZYCJĘ</span><b>→</b></button>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-layout">
+        <div class="status-strip">
+          <div><small>TURA</small><strong id="roundNum">1</strong></div>
+          <div class="turn-player"><i id="turnDot"></i><span id="turnName">P1</span></div>
+          <div><small>KULTURA</small><strong id="deckCount">24</strong></div>
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <div class="hand-area">
+          <div class="hand-label"><span>TWÓJ INWENTARZ</span><small id="handCount">5 kart</small></div>
+          <div class="hand" id="hand"></div>
+        </div>
+
+        <div class="action-bar">
+          <button class="draw-btn" id="drawBtn"><span>+</span> DOBIERZ DO 5</button>
+          <button class="pass-btn" id="passBtn">ZAKOŃCZ TURĘ <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="modal">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose">×</button>
+        <p class="eyebrow" id="modalEyebrow">INSTRUKCJA</p>
+        <h2 id="modalTitle">Zasady eksperymentu</h2>
+        <div id="modalText"></div>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
