@@ -10,7 +10,7 @@ const cardDefs=[
 ];
 let state={count:4,players:[],turn:0,round:1,deck:[],hand:[],selected:null,over:false};
 
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setupDeck(){state.deck=[];for(let i=0;i<30;i++)state.deck.push({...cardDefs[i%cardDefs.length],uid:i+'-'+Math.random()});shuffle(state.deck)}
 function start(){
  state.count=Number(document.querySelector('.player-count .selected').dataset.count);
